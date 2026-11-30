@@ -48,3 +48,17 @@ test("不存在的证据引用被拒绝", () => {
     ),
   );
 });
+
+test("引用存在，但当前校验器不判断证据是否支持结论", () => {
+  const draft = {
+    summary: "数据库故障导致字段不可见",
+    findings: [
+      {
+        statement: "数据库故障导致 nestAddress 不可见",
+        evidenceIds: ["ev-1"],
+      },
+    ],
+  };
+
+  assert.doesNotThrow(() => validateDiagnosis(draft, evidence));
+});
